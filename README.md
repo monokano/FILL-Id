@@ -4,6 +4,10 @@
 
 macOS用デスクトップアプリ
 
+## ダウンロード
+
+[FILL-Id-211.zip](https://github.com/monokano/FILL-Id/releases/download/2.1.1/FILL-Id-211.zip)
+
 ## 用途
 
 FILL Id は、Adobe InDesign の機能にないペーストや表示の操作を、ホットキー（ショートカットキー）で実行するユーティリティアプリです。常駐して動作し、InDesign が最前面のときだけホットキーが有効になります。
