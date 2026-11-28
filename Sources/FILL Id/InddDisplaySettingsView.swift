@@ -17,6 +17,9 @@ struct InddDisplaySettingsView: View {
     @AppStorage(PrefKey.showBaselineGrid)   private var showBaselineGrid = false
     @AppStorage(PrefKey.showDocumentGrid)   private var showDocumentGrid = false
 
+    /// 「反映して閉じる」ボタンで、反映のあとに呼ぶ。ウインドウを持つ AppDelegate が閉じる処理を渡す。
+    var onClose: () -> Void = {}
+
     var body: some View {
         Form {
             Section {
@@ -56,10 +59,15 @@ struct InddDisplaySettingsView: View {
                 .disabled(!showHide)
 
                 // プリセットを InDesign のドキュメントへ今すぐ反映（トグルせずチェックどおりに合わせる）
+                // 「反映して閉じる」＝「ドキュメントに反映」＋ウインドウを閉じる（ユーザー指示 2026-11-28）
                 HStack {
                     Spacer()
                     Button("Apply to Document") {
-                        NotificationCenter.default.post(name: .applyGridsToDocumentRequested, object: nil)
+                        applyToDocument()
+                    }
+                    Button("Apply and Close") {
+                        applyToDocument()
+                        onClose()
                     }
                 }
                 .disabled(!showHide)
@@ -71,6 +79,11 @@ struct InddDisplaySettingsView: View {
         .fixedSize(horizontal: false, vertical: true)
         .onChange(of: showHide)  { _ in postPrefsChanged() }
         .onChange(of: fkeyIndex) { _ in postPrefsChanged() }
+    }
+
+    /// プリセットを InDesign のドキュメントへ今すぐ反映する
+    private func applyToDocument() {
+        NotificationCenter.default.post(name: .applyGridsToDocumentRequested, object: nil)
     }
 
     private func postPrefsChanged() {

@@ -3,7 +3,7 @@ import Foundation
 /// UserDefaults キー。旧 Xojo 版（Bundle ID `com.tama-san.FILLId`）と
 /// 同一キーを用いることで、旧ユーザーの設定をそのまま引き継ぐ。
 /// （旧キーの一覧は HANDOFF-Xojo.md §7 を参照）
-enum PrefKey {
+nonisolated enum PrefKey {
     static let version          = "prefsVer"
 
     // 機能グループの有効/無効

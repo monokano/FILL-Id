@@ -13,29 +13,36 @@
 <p>Open Settings from FILL Id's menu bar icon or its Dock icon menu. There are two windows: "Settings..." and "Document Display Settings...".</p>
 
 <h2>Settings window</h2>
-<p>Open it from "Settings..." in the menu.</p>
+<p>Open it from "Settings..." in the menu. Use "General" and "Shortcuts" at the top of the window to switch between the settings.</p>
+
+<h3>General</h3>
 <dl>
+  <dt>Display Mode</dt>
+  <dd>Choose where to show FILL Id: "Menu Bar Only," "Dock Only," or "Menu Bar and Dock." On a Mac whose built-in display has a notch, "Menu Bar Only" is unavailable, because the menu bar icon could become hidden behind the notch and impossible to reach.</dd>
+
   <dt>Launch at Login</dt>
   <dd>Starts FILL Id automatically when you log in to your Mac.</dd>
 </dl>
-
-<h3>Display Mode</h3>
-<p>Choose where to show FILL Id: "Menu Bar Only," "Dock Only," or "Menu Bar and Dock."</p>
-<p>On a Mac whose built-in display has a notch, "Menu Bar Only" is unavailable, because the menu bar icon could become hidden behind the notch and impossible to reach.</p>
 <div class="note">
   <strong>Tip</strong>
-  If the menu bar icon becomes hidden, hold the <kbd>⌘</kbd> (Command) key while starting FILL Id to reset the display mode to the initial state (Menu Bar and Dock).
+  If the menu bar icon becomes hidden, hold the <kbd>⌘</kbd> (Command) key while starting FILL Id to reset the display mode to the default (Menu Bar and Dock).
 </div>
 
-<h3>Features</h3>
-<p>Turn each hotkey feature on or off individually (all on by default).</p>
-<ul>
-  <li>Clean paste (<kbd>⌥V</kbd> / <kbd>⌥⇧V</kbd>)</li>
-  <li>Briefly dim the screen on paste</li>
-  <li>Fit page / spread (<kbd>⌘0</kbd> / <kbd>⌥⌘0</kbd>)</li>
-  <li>Zoom in / out (<kbd>⌘±</kbd> / <kbd>⇧⌘±</kbd>)</li>
-</ul>
-<p>"Briefly dim the screen on paste" signals that clean paste has run. It is unavailable while Clean paste is off.</p>
+<h3>Shortcuts</h3>
+<dl>
+  <dt>Clean Paste / Clean Paste (Trim)</dt>
+  <dd>Change the shortcuts for clean paste (<kbd>⌥V</kbd> / <kbd>⌥⇧V</kbd> by default). Click the shortcut field, then press the new keys to set it. The shortcut must include <kbd>⌘</kbd>, <kbd>⌥</kbd>, or <kbd>⌃</kbd>, and F keys cannot be assigned. Press <kbd>Esc</kbd> to cancel. If you press the keys used by the other one, you are asked whether to replace it.</dd>
+  <dd>Click ✕ to set it to "None," which turns that feature off.</dd>
+
+  <dt>Briefly dim the screen on paste</dt>
+  <dd>Signals that clean paste has run. It is unavailable while both shortcuts are set to "None."</dd>
+
+  <dt>Restore Defaults</dt>
+  <dd>Resets both shortcuts to the defaults (<kbd>⌥V</kbd> / <kbd>⌥⇧V</kbd>).</dd>
+
+  <dt>Fit page / spread, Zoom in / out</dt>
+  <dd>Turn Fit (<kbd>⌘0</kbd> / <kbd>⌥⌘0</kbd>) and Zoom (<kbd>⌘±</kbd> / <kbd>⇧⌘±</kbd>) on or off (on by default). These keys cannot be changed.</dd>
+</dl>
 
 <h2>Document Display Settings</h2>
 <p>Open it from "Document Display Settings..." in the menu. These are settings for <a href="02_howto.html">toggling grids and guides</a>.</p>
@@ -51,6 +58,9 @@
 
   <dt>Apply to Document</dt>
   <dd>Immediately matches the display of the document you are working on in InDesign to the preset checkboxes. Unlike the toggle key, it does not switch between shown and hidden: checked items are shown and unchecked items are hidden. InDesign stays in the background, so you can keep the window open, change the checkboxes, and try again as often as you like. The settings are applied to the InDesign you used most recently.</dd>
+
+  <dt>Apply and Close</dt>
+  <dd>Applies the settings in the same way as "Apply to Document," then closes the window.</dd>
 </dl>
 </body>
 </html>

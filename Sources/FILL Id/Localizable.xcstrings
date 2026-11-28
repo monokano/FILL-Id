@@ -12,6 +12,40 @@
         }
       }
     },
+    "%@ is already used by “%@”. Replacing it will remove that shortcut." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ は「%2$@」で使用中です。置き換えると、そちらのショートカットは解除されます。"
+          }
+        }
+      }
+    },
+    "%@ is reserved by macOS and cannot be assigned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ はmacOSが使用しているため割り当てられません"
+          }
+        }
+      }
+    },
+    "%@ is used by “%@” and cannot be assigned" : {
+      "comment" : "Shortcuts settings: key is used by a fixed FILL Id shortcut",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ は「%2$@」で使用中のため割り当てられません"
+          }
+        }
+      }
+    },
     "About FILL Id" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19,6 +53,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "FILL Id について"
+          }
+        }
+      }
+    },
+    "Apply and Close" : {
+      "comment" : "Document Display Settings window: apply to document, then close the window",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "反映して閉じる"
           }
         }
       }
@@ -56,6 +102,24 @@
         }
       }
     },
+    "Cancel Replacing" : {
+      "comment" : "Shortcuts settings: keep the current shortcut instead of replacing (shown as Cancel)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
+          }
+        }
+      }
+    },
     "Character count" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -89,13 +153,37 @@
         }
       }
     },
-    "Clean paste (⌥V / ⌥⇧V)" : {
+    "Clean Paste" : {
+      "comment" : "Shortcuts settings: clean paste row",
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "クリーンペースト（⌥V / ⌥⇧V）"
+            "value" : "クリーンペースト"
+          }
+        }
+      }
+    },
+    "Clean Paste (Trim)" : {
+      "comment" : "Shortcuts settings: clean paste with trimming row",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリーンペースト（トリム）"
+          }
+        }
+      }
+    },
+    "Click a shortcut, then press the new keys. Click ✕ to remove it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ショートカットをクリックしてから、新しいキーを押してください。✕をクリックすると削除します。"
           }
         }
       }
@@ -199,18 +287,19 @@
         }
       }
     },
-    "F%lld" : {},
-    "Features" : {
+    "F keys cannot be assigned" : {
+      "comment" : "Shortcuts settings: hint while recording a clean paste shortcut",
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "機能"
+            "value" : "Fキーは割り当てられません"
           }
         }
       }
     },
+    "F%lld" : {},
     "FILL Id Help" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -321,13 +410,14 @@
         }
       }
     },
-    "InDesign is frontmost" : {
+    "Include at least one of ⌘ ⌥ ⌃" : {
+      "comment" : "Shortcuts settings: hint while recording a clean paste shortcut",
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "InDesign が最前面です"
+            "value" : "⌘ ⌥ ⌃ のいずれかを含めてください"
           }
         }
       }
@@ -431,6 +521,18 @@
         }
       }
     },
+    "None" : {
+      "comment" : "Shortcuts settings: no shortcut assigned",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "なし"
+          }
+        }
+      }
+    },
     "OK" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -453,6 +555,18 @@
         }
       }
     },
+    "Press a key with ⌘, ⌥, or ⌃" : {
+      "comment" : "Shortcuts settings: hint while recording a clean paste shortcut",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⌘ ⌥ ⌃ のいずれか＋キーを押してください"
+          }
+        }
+      }
+    },
     "Quit" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -460,6 +574,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "終了"
+          }
+        }
+      }
+    },
+    "Replace" : {
+      "comment" : "Shortcuts settings: replace the conflicting shortcut",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "置き換える"
+          }
+        }
+      }
+    },
+    "Restore Defaults" : {
+      "comment" : "Shortcuts settings: reset clean paste shortcuts to ⌥V / ⇧⌥V",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デフォルトに戻す"
           }
         }
       }
@@ -482,6 +620,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "設定..."
+          }
+        }
+      }
+    },
+    "Shortcuts" : {
+      "comment" : "Settings tab",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ショートカット"
           }
         }
       }
@@ -530,13 +680,14 @@
         }
       }
     },
-    "Waiting for InDesign" : {
+    "Type Shortcut" : {
+      "comment" : "Shortcuts settings: key field while recording",
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "InDesign を待機中"
+            "value" : "キーを入力"
           }
         }
       }

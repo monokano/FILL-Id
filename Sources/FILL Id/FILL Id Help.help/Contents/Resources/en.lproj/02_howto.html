@@ -10,15 +10,15 @@
 <p class="breadcrumb"><a href="index.html">FILL Id Help</a> › How to Use</p>
 <h1>How to Use</h1>
 
-<p>FILL Id's hotkeys work while InDesign is frontmost. You can turn each feature on or off individually under "Features" in <a href="03_settings.html">Settings</a> (all on by default).</p>
+<p>FILL Id's shortcuts work while InDesign is frontmost. Under "Shortcuts" in <a href="03_settings.html">Settings</a>, you can change the clean paste shortcuts and turn Fit and Zoom on or off (all on by default).</p>
 
-<h2>Hotkey list</h2>
+<h2>Shortcut list</h2>
 <dl>
-  <dt><kbd>⌥V</kbd> Clean paste</dt>
-  <dd>Pastes the text on the clipboard into the selection.</dd>
+  <dt><kbd>⌥V</kbd> (default) Clean paste</dt>
+  <dd>Pastes the text on the clipboard as plain text (see below).</dd>
 
-  <dt><kbd>⌥⇧V</kbd> Clean paste (trim surrounding whitespace)</dt>
-  <dd>Removes whitespace and line breaks from the start and end of the text before pasting.</dd>
+  <dt><kbd>⌥⇧V</kbd> (default) Clean paste (Trim)</dt>
+  <dd>In addition to clean paste, removes whitespace and line breaks from the start and end of the text on the clipboard.</dd>
 
   <dt><kbd>⌘0</kbd> Fit page / <kbd>⌥⌘0</kbd> Fit spread</dt>
   <dd>Fits the page or spread in the window.</dd>
@@ -39,12 +39,12 @@
 </div>
 
 <h2>Clean paste</h2>
-<p>Clean paste pastes the text on the clipboard into the selection. It does not bring over the source's formatting such as font or color; instead it keeps the formatting at the paste destination (the first character of the selection) and replaces only the text.</p>
+<p>Converts the text on the clipboard to plain text without formatting and pastes it into the text you are editing in InDesign (when you have selected text or placed the cursor with the Type tool). Any selected text is replaced.</p>
 <p>InDesign's built-in "Paste without Formatting" keeps ruby, does not adopt the destination's first-character formatting, and converts compatibility ideographs to unified ideographs. Clean paste removes those often-unwanted behaviors. It replaces the selection's contents with InDesign's scripting, so it does not depend on InDesign's paste behavior.</p>
 <ul>
-  <li>Text is normalized with Unicode NFC before pasting. The purpose is to compose combining character sequences, but compatibility ideographs and similar characters are protected so they are not altered.</li>
+  <li>Combining characters such as dakuten and handakuten are composed whenever possible before pasting (for example, “か” + “゛” → “が”). Compatibility ideographs and similar characters are protected so they do not change into other characters.</li>
   <li>Line breaks are converted to CR.</li>
-  <li>With <kbd>⌥⇧V</kbd>, whitespace and line breaks at the start and end are removed before pasting.</li>
+  <li>With Clean Paste (Trim), whitespace and line breaks at the start and end are removed before pasting.</li>
 </ul>
 <div class="note">
   <strong>Note</strong>

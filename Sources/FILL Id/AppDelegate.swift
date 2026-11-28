@@ -15,6 +15,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var automationWarningNeeded = false
     private var permissionRefreshInFlight = false
     private var settingsWindow: NSWindow?
+    private let settingsToolbar = SettingsToolbarController()
     private var inddSettingsWindow: NSWindow?
     private var appSwitchObserver: Any?
 
@@ -176,7 +177,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if needStatusItem {
             if statusItem == nil {
                 let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-                item.button?.image = menuBarIcon()
+                item.button?.image = menuBarIcon(active: indesign.isFrontmost)
                 item.menu = ensureStatusMenu()
                 statusItem = item
             }
@@ -187,40 +188,49 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         updateAppearance()
     }
 
-    /// 状態表示（ツールチップ）の更新。アプリ切替のたびに呼ばれるので、ここではメニュー再構築や
-    /// 権限チェック（IPC）を行わない（フリーズ対策）。アイコンとメニューは statusItem 生成時に設定済み。
+    /// 状態表示（アイコンの通常／淡色）の更新。ツールチップは出さない（SPAi と同じ。2026-11-28 ユーザー指示で廃止）。アプリ切替のたびに呼ばれるので、ここではメニュー再構築や
+    /// 権限チェック（IPC）を行わない（フリーズ対策）。メニューは statusItem 生成時に設定済み。
     private func updateAppearance() {
         guard let button = statusItem?.button else { return }
-        button.toolTip = stateLabel()
+        // InDesign が最前面でないときは淡く（SPAi と同じ。2026-11-28 ユーザー指示）。
+        // カラーアイコンなので appearsDisabled ではなく画像の差し替えで表す。
+        button.image = menuBarIcon(active: indesign.isFrontmost)
     }
 
-    /// メニューバー用アイコン。アプリアイコンをメニューバーサイズへ縮小して使う（カラー）。
-    private func menuBarIcon() -> NSImage? {
+    /// メニューバー用アイコン（通常／淡色）。アプリ切替のたびに描き直さないよう、初回に作って使い回す。
+    private lazy var menuBarIcons: (active: NSImage?, inactive: NSImage?) =
+        (makeMenuBarIcon(fraction: 1.0), makeMenuBarIcon(fraction: 0.4))
+
+    private func menuBarIcon(active: Bool) -> NSImage? {
+        active ? menuBarIcons.active : menuBarIcons.inactive
+    }
+
+    /// アプリアイコンをメニューバーサイズへ縮小して使う（カラー）。`fraction` は不透明度（淡色は 0.4＝SPAi と同じ）。
+    private func makeMenuBarIcon(fraction: CGFloat) -> NSImage? {
         let size = NSSize(width: 19, height: 19)
         guard let source = NSApp.applicationIconImage ?? NSImage(named: "AppIcon") else { return nil }
         let image = NSImage(size: size, flipped: false) { rect in
-            source.draw(in: rect, from: .zero, operation: .sourceOver, fraction: 1.0)
+            source.draw(in: rect, from: .zero, operation: .sourceOver, fraction: fraction)
             return true
         }
         image.isTemplate = false  // アプリアイコンの色を活かす
+        image.accessibilityDescription = "FILL Id"
         return image
     }
 
     // MARK: - メニュー（メニューバー & Dock 共通）
 
     func applicationDockMenu(_ sender: NSApplication) -> NSMenu? {
-        // Dock メニューは「設定…」を上に置く。「終了」は OS が自動付加するのでカスタムでは付けない。
+        // 「終了」は OS が自動付加するのでカスタムでは付けない。
         // 表示はキャッシュ済みの権限状態を使い、次回の表示に向けてバックグラウンドで確認し直す。
         refreshAutomationPermission()
-        return buildCommonMenu(settingsOnTop: true, includeQuit: false)
+        return buildCommonMenu(includeQuit: false)
     }
 
     /// メニューバー & Dock 共通メニュー。
     /// - Parameters:
-    ///   - settingsOnTop: `true` で「設定…」を「ドキュメント表示設定…」より上に並べる（Dock メニュー用）。
-    ///     既定の `false` はメニューバー用の並び（ドキュメント表示設定… → 設定…）。
     ///   - includeQuit: `false` で「終了」項目を付けない（Dock メニューは OS が自動付加するため）。
-    private func buildCommonMenu(settingsOnTop: Bool = false, includeQuit: Bool = true) -> NSMenu {
+    private func buildCommonMenu(includeQuit: Bool = true) -> NSMenu {
         let menu = NSMenu()
 
         // 権限警告の項目は常に持たせ、キャッシュ済みの権限状態で表示/非表示だけを切り替える。
@@ -253,12 +263,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             action: #selector(openHelp), keyEquivalent: "")
         help.target = self
 
-        // 設定群（設定／ドキュメント表示設定）は Dock とメニューバーで並びを反転させる。
-        // 「ヘルプ」は区切り線を挟んで、Dock では設定群の上、メニューバーでは下に置く。
-        let settingsPair = settingsOnTop ? [settings, inddSettings] : [inddSettings, settings]
-        let items: [NSMenuItem] = settingsOnTop
-            ? [help, .separator()] + settingsPair
-            : settingsPair + [.separator(), help]
+        // 並びは Dock・メニューバー共通：ドキュメント表示設定… ／ 区切り線 ／ 設定… ／ ヘルプ
+        let items: [NSMenuItem] = [inddSettings, .separator(), settings, help]
         for item in items {
             menu.addItem(item)
         }
@@ -274,12 +280,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
 
         return menu
-    }
-
-    private func stateLabel() -> String {
-        indesign.isFrontmost
-            ? NSLocalizedString("InDesign is frontmost", comment: "State: ready")
-            : NSLocalizedString("Waiting for InDesign", comment: "State: idle")
     }
 
     // MARK: - オートメーション権限（キャッシュ + バックグラウンド更新）
@@ -369,11 +369,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func openSettingsWindow() {
         if settingsWindow == nil {
-            let hosting = NSHostingController(rootView: SettingsView())
+            let hosting = NSHostingController(rootView: SettingsView(tabState: settingsToolbar.tabState))
+            // ページ切り替えで変わる内容の高さへウインドウを追従させる
+            hosting.sizingOptions = .preferredContentSize
             let window = NSWindow(contentViewController: hosting)
-            window.title = NSLocalizedString("Settings", comment: "Settings window title")
             window.styleMask = [.titled, .closable]
             window.isReleasedWhenClosed = false
+            settingsToolbar.attach(to: window)   // ツールバー「一般」「機能」。タイトルは選択中のページ名
             restoreFrameOrCenter(window, name: "FILLIdSettingsWindow")
             settingsWindow = window
         }
@@ -418,7 +420,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func openInddDisplaySettingsWindow() {
         if inddSettingsWindow == nil {
-            let hosting = NSHostingController(rootView: InddDisplaySettingsView())
+            let hosting = NSHostingController(rootView: InddDisplaySettingsView(onClose: { [weak self] in
+                self?.inddSettingsWindow?.performClose(nil)   // クローズボタンと同じ閉じ方（位置の自動保存も同じ）
+            }))
             let window = NSWindow(contentViewController: hosting)
             window.title = NSLocalizedString("Document Display Settings", comment: "document display settings window title")
             window.styleMask = [.titled, .closable]

@@ -49,9 +49,9 @@ final class HotKeyManager {
     // MARK: - 登録
 
     private func registerFromPreferences() {
-        if Preferences.textPaste {
-            add(0x09, UInt32(optionKey), .paste)               // ⌥V
-            add(0x09, UInt32(optionKey | shiftKey), .pasteTrim) // ⇧⌥V
+        // クリーンペースト／（トリム）は設定で変えたキー（既定 ⌥V／⇧⌥V。「なし」は登録しない）
+        for (action, shortcut) in PasteShortcutStore.load() {
+            add(shortcut.keyCode, shortcut.modifiers, action.hotKeyAction)
         }
         if Preferences.viewFit {
             add(0x52, UInt32(cmdKey), .fitPage)                // ⌘0（テンキー0）
