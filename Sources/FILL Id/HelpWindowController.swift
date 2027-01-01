@@ -6,13 +6,17 @@ import WebKit
 /// 共通仕様（App-共有資料/ヘルプ仕様.md §3）に合わせ、浮紙の HelpWindowController を移植した（ステップ4）。
 /// `shared` で解放されないため、macOS 13.5 の @MainActor deinit の互換処理の問題は起きない。
 @MainActor
-final class HelpWindowController: NSObject, NSToolbarDelegate, WKNavigationDelegate {
+final class HelpWindowController: NSObject, NSWindowDelegate, NSToolbarDelegate, WKNavigationDelegate {
 
     static let shared = HelpWindowController()
 
     private var window: NSWindow?
     private var webView: WKWebView?
-    private let navSegment = NSSegmentedControl()
+    /// ウインドウごとに作る。使い回すと、閉じた古いウインドウのツールバーから抜き取ることになり、
+    /// そのツールバーが次に並べ直すときに例外で落ちる
+    private var navSegment = NSSegmentedControl()
+    /// 閉じていないか。`isVisible` は、しまっているときとアプリを隠しているときも false になるので使わない
+    private var isOpen = false
     private var canGoBackObs: NSKeyValueObservation?
     private var canGoForwardObs: NSKeyValueObservation?
 
@@ -21,9 +25,10 @@ final class HelpWindowController: NSObject, NSToolbarDelegate, WKNavigationDeleg
     /// ツールバーぶん広げるウインドウの追加高さ（本文表示域を 680×560 に保つ）
     private static let toolbarExtraHeight: CGFloat = 38
 
-    /// ヘルプウインドウを表示する（表示中なら前面に出すだけ）。
+    /// ヘルプウインドウを表示する（すでに開いていれば前面に出すだけ。しまってあれば戻す）。
     func show(title: String) {
-        if let existing = window, existing.isVisible {
+        if let existing = window, isOpen {
+            if existing.isMiniaturized { existing.deminiaturize(nil) }
             existing.makeKeyAndOrderFront(nil)
             NSApp.activate(ignoringOtherApps: true)
             return
@@ -40,6 +45,7 @@ final class HelpWindowController: NSObject, NSToolbarDelegate, WKNavigationDeleg
         win.title = title
         win.minSize = NSSize(width: 400, height: 300 + Self.toolbarExtraHeight)
         win.isReleasedWhenClosed = false
+        win.delegate = self
 
         let webView = makeWebView()
         self.webView = webView
@@ -52,13 +58,17 @@ final class HelpWindowController: NSObject, NSToolbarDelegate, WKNavigationDeleg
         positionTopLeft(win)
 
         window = win
+        isOpen = true
         NSApp.activate(ignoringOtherApps: true)
         win.makeKeyAndOrderFront(nil)
     }
 
+    func windowWillClose(_ notification: Notification) { isOpen = false }
+
     // MARK: - Toolbar（戻る/進む）
 
     private func installToolbar(on window: NSWindow) {
+        navSegment = NSSegmentedControl()
         navSegment.segmentStyle = .separated
         navSegment.trackingMode = .momentary
         navSegment.segmentCount = 2
@@ -90,10 +100,14 @@ final class HelpWindowController: NSObject, NSToolbarDelegate, WKNavigationDeleg
     /// 戻れる/進めるかを監視してセグメントの有効・無効を更新する。
     private func observeNavigationState(of webView: WKWebView) {
         canGoBackObs = webView.observe(\.canGoBack, options: [.initial, .new]) { [weak self] wv, _ in
-            self?.navSegment.setEnabled(wv.canGoBack, forSegment: 0)
+            MainActor.assumeIsolated {
+                self?.navSegment.setEnabled(wv.canGoBack, forSegment: 0)
+            }
         }
         canGoForwardObs = webView.observe(\.canGoForward, options: [.initial, .new]) { [weak self] wv, _ in
-            self?.navSegment.setEnabled(wv.canGoForward, forSegment: 1)
+            MainActor.assumeIsolated {
+                self?.navSegment.setEnabled(wv.canGoForward, forSegment: 1)
+            }
         }
     }
 
