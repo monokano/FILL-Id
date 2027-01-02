@@ -6,7 +6,7 @@ macOS用デスクトップアプリ
 
 ## ダウンロード
 
-[FILL-Id-221.zip](https://github.com/monokano/FILL-Id/releases/download/2.2.1/FILL-Id-221.zip)
+[FILL-Id-230.zip](https://github.com/monokano/FILL-Id/releases/download/2.3.0/FILL-Id-230.zip)
 <br>[更新内容](https://github.com/monokano/FILL-Id/releases)
 
 ## 用途
