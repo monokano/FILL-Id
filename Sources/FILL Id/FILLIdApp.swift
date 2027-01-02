@@ -70,6 +70,9 @@ struct FILLIdApp: App {
         // この Settings シーンは Scene 要件を満たすためのダミー（開かれない）。
         Settings { EmptyView() }
             .commands {
+                CommandGroup(after: .appInfo) {
+                    Button("Check for Updates…") { UpdateChecker.check() }
+                }
                 CommandGroup(replacing: .appSettings) {
                     Button("Settings...") {
                         NotificationCenter.default.post(name: .openSettingsRequested, object: nil)

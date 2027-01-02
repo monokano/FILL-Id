@@ -285,7 +285,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 48;
+				CURRENT_PROJECT_VERSION = 49;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = C9U3E9EBLM;
 				ENABLE_APP_SANDBOX = NO;
@@ -296,12 +296,12 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "FILL Id";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSAppleEventsUsageDescription = "FILL Id は Adobe InDesign を操作してテキストの流し込みや表示の切り替えを行うために、Apple イベントの送信許可が必要です。";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2007-2026 monokano";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2007-2027 monokano";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.2.1;
+				MARKETING_VERSION = 2.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.tama-san.FILLId";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -324,7 +324,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 48;
+				CURRENT_PROJECT_VERSION = 49;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = C9U3E9EBLM;
 				ENABLE_APP_SANDBOX = NO;
@@ -335,12 +335,12 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "FILL Id";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSAppleEventsUsageDescription = "FILL Id は Adobe InDesign を操作してテキストの流し込みや表示の切り替えを行うために、Apple イベントの送信許可が必要です。";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2007-2026 monokano";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2007-2027 monokano";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 2.2.1;
+				MARKETING_VERSION = 2.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.tama-san.FILLId";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;

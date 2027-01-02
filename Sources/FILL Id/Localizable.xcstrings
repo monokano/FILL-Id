@@ -142,6 +142,17 @@
         }
       }
     },
+    "Check for Updates…" : {
+      "comment" : "App menu / menu bar icon menu",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデートを確認…"
+          }
+        }
+      }
+    },
     "Check Uncompositable Character" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -149,6 +160,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "合成できない文字を確認"
+          }
+        }
+      }
+    },
+    "Check your internet connection, or try again later." : {
+      "comment" : "Update alert body",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インターネット接続を確認するか、しばらくしてからもう一度お試しください。"
           }
         }
       }
@@ -184,6 +206,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ショートカットをクリックしてから、新しいキーを押してください。✕をクリックすると削除します。"
+          }
+        }
+      }
+    },
+    "Couldn’t check for updates." : {
+      "comment" : "Update alert title",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデートを確認できませんでした。"
           }
         }
       }
@@ -444,6 +477,17 @@
         }
       }
     },
+    "Later" : {
+      "comment" : "Update alert button",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あとで"
+          }
+        }
+      }
+    },
     "Launch at Login" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -540,6 +584,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
+          }
+        }
+      }
+    },
+    "Open Download Page" : {
+      "comment" : "Update alert button",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロードページを開く"
           }
         }
       }
@@ -688,6 +743,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "キーを入力"
+          }
+        }
+      }
+    },
+    "Version %@ is available." : {
+      "comment" : "Update alert title",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョン%@があります。"
+          }
+        }
+      }
+    },
+    "You have the latest version." : {
+      "comment" : "Update alert title",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最新バージョンです。"
+          }
+        }
+      }
+    },
+    "You have version %@." : {
+      "comment" : "Update alert body",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お使いのバージョンは%@です。"
           }
         }
       }

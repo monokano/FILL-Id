@@ -224,13 +224,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // 「終了」は OS が自動付加するのでカスタムでは付けない。
         // 表示はキャッシュ済みの権限状態を使い、次回の表示に向けてバックグラウンドで確認し直す。
         refreshAutomationPermission()
-        return buildCommonMenu(includeQuit: false)
+        return buildCommonMenu(forDock: true)
     }
 
     /// メニューバー & Dock 共通メニュー。
     /// - Parameters:
-    ///   - includeQuit: `false` で「終了」項目を付けない（Dock メニューは OS が自動付加するため）。
-    private func buildCommonMenu(includeQuit: Bool = true) -> NSMenu {
+    ///   - forDock: `true` で「アップデートを確認…」と「終了」を付けない
+    ///     （前者は Dock には不要＝2027-01-03 ユーザー指示。後者は OS が自動付加するため）。
+    private func buildCommonMenu(forDock: Bool = false) -> NSMenu {
         let menu = NSMenu()
 
         // 権限警告の項目は常に持たせ、キャッシュ済みの権限状態で表示/非表示だけを切り替える。
@@ -264,12 +265,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         help.target = self
 
         // 並びは Dock・メニューバー共通：ドキュメント表示設定… ／ 区切り線 ／ 設定… ／ ヘルプ
+        // メニューバーのみ、その下に：区切り線 ／ アップデートを確認… ／ 区切り線 ／ 終了
         let items: [NSMenuItem] = [inddSettings, .separator(), settings, help]
         for item in items {
             menu.addItem(item)
         }
 
-        if includeQuit {
+        if !forDock {
+            menu.addItem(.separator())
+
+            let update = NSMenuItem(
+                title: String(localized: "Check for Updates…"),
+                action: #selector(checkForUpdates), keyEquivalent: "")
+            update.target = self
+            menu.addItem(update)
+
             menu.addItem(.separator())
 
             let quit = NSMenuItem(
@@ -437,6 +447,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// タイトルはどこから開いてもヘルプメニューの項目名と同じ「FILL Id ヘルプ」。
     @objc func openHelp() {
         HelpWindowController.shared.show(title: String(localized: "FILL Id Help"))
+    }
+
+    @objc private func checkForUpdates() {
+        UpdateChecker.check()
     }
 
     @objc private func showAbout() {
